@@ -1,0 +1,4 @@
+# Non-Docker script to install everything into host OS.
+sudo apt install ./downloads/*.deb
+
+# post-install has some odd errors that don't seem to affect operation

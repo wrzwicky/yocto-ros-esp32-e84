@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+# check=skip=FromPlatformFlagConstDisallowed
+FROM --platform=linux/amd64 ubuntu:22.04
+ARG DEBIAN_FRONTEND=noninteractive
+
+# Note! ModusToolbox only supports --platform=linux/amd64
+
+# Bind-mount downloads/ so the .debs never end up in an image layer.
+# One apt call lets apt work out the install order between the packages.
+RUN --mount=type=bind,source=downloads,target=/tmp/debs \
+    apt-get update \
+ && apt-get install -y /tmp/debs/*.deb \
+ && rm -rf /var/lib/apt/lists/*
+
+# Diagnostic: show where each package put its files (can be removed later)
+RUN for p in $(dpkg-query -W -f='${Package}\n' | grep -iE 'modustoolbox|mtb'); do \
+      echo "== $p"; dpkg -L "$p" | head -5; \
+    done
+
+#RUN pip3 install --no-cache-dir "ethos-u-vela==<version>"
+
+ENV WAYLAND_DISPLAY="" \
+    QT_QPA_PLATFORM=xcb \
+    GDK_BACKEND=x11 \
+    SDL_VIDEODRIVER=x11
+
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+WORKDIR /app
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["bash"]

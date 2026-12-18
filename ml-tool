@@ -1,0 +1,12 @@
+docker run --rm -it --init \
+  --device /dev/bus/usb \
+  -v modus-home:/root \
+  -v "$PWD":/app \
+  --ipc=host \
+  -e DISPLAY=$DISPLAY \
+  -e QT_SCALE_FACTOR=1.75 \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /mnt/wslg:/mnt/wslg \
+  mtb-pse84 \
+  bash -lic 'cd /app/wifi_tcp_server/proj_cm55 && make ml-configurator && sleep 2 && while pgrep ml-configurator >/dev/null; do sleep 1; done'
+

@@ -1,0 +1,21 @@
+# Run Infineon Modus tools inside container.
+# Built for *rootless* Docker, running natively in WSL.
+# Activates X-Windows for the GUI tools, and USB for device access.
+
+# When script is run, current dir is mounted at /app
+# and one docker volume holds /root home dir for tool caches.
+
+docker volume create modus-home >/dev/null
+
+docker run --rm -it \
+  --device /dev/bus/usb \
+  -v modus-home:/root \
+  -v "$PWD":/app \
+  --ipc=host \
+  -e DISPLAY=$DISPLAY \
+  -e QT_SCALE_FACTOR=1.75 \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /mnt/wslg:/mnt/wslg \
+  mtb-pse84
+# bash -c "make getlibs && make build TARGET=KIT_PSE84_AI"
+

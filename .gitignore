@@ -1,0 +1,7 @@
+mtb_shared/
+microros_lib/firmware/
+**/build/
+**/network_credentials.h
+*.hex
+*.elf
+*.log
