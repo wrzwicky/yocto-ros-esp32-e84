@@ -23,9 +23,11 @@ Further instructions are contained in each core project.
 * `~/.modustoolbox` = Infineon support
   * More shared components for Modus ToolBox, manged by `make getlibs`.
 * `modustoolbox-cli-docker` = Infineon support
-  * Docker script to wrap all Modus Toolbox pieces into a container. I'm abandoning this since all development is inside a dedicated VM, thus I can install the tools directly. Originally developed out of paranoia, and Infineon's installer being a little weird and alot broken.
+  * My Docker container builder for Infineon's ModusToolbox suite.
+  * Works well, though configuration gets a little fiddly.
+  * I'm abandoning this since all development is inside a dedicated VM, thus I can install the tools directly. Originally developed out of paranoia, and Infineon's installer being a little weird and alot broken.
 
 * `e84_robot` = core Infineon project
   * Main code for the Infineon E84 chip. Receives images from the ESP32, then runs them through a Yolo model on the internal NPU.
-* ESP 32 core project
+* `esp32_robot` = core ESP32 project
 * Yocto/ROS core project
