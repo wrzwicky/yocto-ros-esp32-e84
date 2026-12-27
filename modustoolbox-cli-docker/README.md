@@ -11,7 +11,7 @@ This project has limited value due to:
  - Infineon has a [main GUI installer](https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup) that downloads and installs all packages for you. Downloading those packages individually is more work than necessary, though it makes it possible to archive a known config for future reference.
  - I wanted this kit to be CLI-only, but some of the apps in the toolkit require a GUI. Since X-Windows needs to be activated for those tools, the above GUI installer becomes reasonable.
  - I created a new WSL image to do all my development, so it would have been totally reasonable to install the tools directly into that image.
- -  You can search GitHub for "modustoolbox docker" for alternatives to this builer.
+ -  You can search GitHub for "modustoolbox docker" for alternatives to this builder.
 
 Infineon has a "[home repo](https://github.com/Infineon/modustoolbox-software)" where they keep links to the main Modus resources.
 

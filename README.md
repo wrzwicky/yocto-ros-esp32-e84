@@ -31,3 +31,28 @@ Further instructions are contained in each core project.
   * Main code for the Infineon E84 chip. Receives images from the ESP32, then runs them through a Yolo model on the internal NPU.
 * `esp32_robot` = core ESP32 project
 * Yocto/ROS core project
+
+* microROS agent
+* ROS2 proper
+  * ros2 run rqt_image_view rqt_image_view
+
+## Misc
+
+My device's serial port is at:
+```text
+/dev/serial/by-id/usb-Cypress_Semiconductor_KitProg3_CMSIS-DAP_13150D98012D2400-if02
+```
+and usually also at `/dev/ttyACM0`.
+
+Known installed paths:
+
+```text
+CY_TOOLS_PATHS=/opt/Tools/ModusToolbox/tools_3.9
+GCC=/opt/Tools/mtb-gcc-arm-eabi/14.2.1/gcc/bin
+```
+
+`project-creator-cli` is not on `PATH`; invoke it as:
+
+```bash
+"$CY_TOOLS_PATHS/project-creator/project-creator-cli" --help
+```

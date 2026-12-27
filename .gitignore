@@ -1,7 +1,24 @@
-mtb_shared/
+mtb_shared/*
 microros_lib/firmware/
 **/build/
 **/network_credentials.h
 *.hex
 *.elf
 *.log
+# Test junk to keep out of Git:
+npu_bench
+
+# added for repository cleanup
+*.pre_*
+*:Zone.Identifier
+*.Zone.Identifier
+/*.txt
+e84_robot/*.txt
+*.tar.gz
+npu_bench.bak
+*.key
+*.crt
+*.pem
+!mtb_shared/README.md
+/models/
+*.7z

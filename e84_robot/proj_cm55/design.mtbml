@@ -1,0 +1,51 @@
+{
+    "app": "ML",
+    "ethos_u_npu_vela_options": {
+        "arena_size_strategy": "Max",
+        "memory_mode": "Shared_Sram",
+        "optimization_strategy": "Performance",
+        "system_config": "PSE8x_U55_400MHz_SOCMEM_200MHz_QUAD_XIP",
+        "tensor_allocator": "HillClimb"
+    },
+    "filetype": "modustoolbox-ml-configurator",
+    "formatVersion": "3",
+    "lastSavedWith": "ML Configurator",
+    "lastSavedWithVersion": "3.1.0",
+    "model": {
+        "is_model_rnn": false,
+        "is_rnn_stateful": false,
+        "model_task": "CLASSIFICATION",
+        "optimization_tflm": false,
+        "path": "../../models/yolo11n_256_quant_pc_ii_seg_coco80-st.tflite",
+        "quantization": {
+            "float32": false,
+            "int16x8": false,
+            "int8x8": true
+        },
+        "sparsity_tflm": true,
+        "tflm_model_quantization": "INT8X8",
+        "verbose_output": false
+    },
+    "name": "YOLO11N_SEG_256PX",
+    "output_dir": "mtb_ml_gen",
+    "target": "PSE84_M55_U55",
+    "toolsPackage": "ModusToolbox Machine Learning Pack 3.3.0",
+    "validation": {
+        "feat_col_count": 1,
+        "feat_col_first": 0,
+        "input_format": "JPEG",
+        "input_type": "PRNG",
+        "max_samples": 10,
+        "path": "",
+        "quantization": {
+            "float32": false,
+            "int16x8": false,
+            "int8x8": true
+        },
+        "target": {
+            "target_baud_rate": 1000000,
+            "target_quantization": "int8x8"
+        },
+        "visual_samples": 100
+    }
+}

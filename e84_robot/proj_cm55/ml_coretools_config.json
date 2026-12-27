@@ -1,0 +1,48 @@
+{
+    "cdv_requirements": {
+        "tflm": {
+            "accuracy": {
+                "float": 98.0,
+                "int16x8": 98.0,
+                "int8x8": 98.0
+            },
+            "mae": {
+                "float": 1.0,
+                "int16x8": 1.0,
+                "int8x8": 1.0
+            },
+            "scratch_mem_kb": {
+                "float": 999.0,
+                "int16x8": 999.0,
+                "int8x8": 999.0
+            }
+        }
+    },
+    "data": {
+        "validation_data": {
+            "data_mode": "random",
+            "max_samples": 10
+        }
+    },
+    "model": {
+        "is_model_rnn": false,
+        "is_rnn_stateful": false,
+        "key_model": "YOLO11N_SEG_256PX",
+        "load_model": "/home/bill/yocto-ros-esp32-e84/models/yolo11n_256_quant_pc_ii_seg_coco80-st.tflite",
+        "model_task": "classification",
+        "optimization_settings": {
+            "ethos_u_npu_vela_options": {
+                "arena_size_strategy": "Max",
+                "memory_mode": "Shared_Sram",
+                "optimization_strategy": "Performance",
+                "system_config": "PSE8x_U55_400MHz_SOCMEM_200MHz_QUAD_XIP",
+                "tensor_allocator": "HillClimb"
+            },
+            "quantization": [
+                "int8x8"
+            ],
+            "target": "PSE84_M55_U55"
+        }
+    },
+    "version": "2.0.0"
+}
