@@ -1,0 +1,3 @@
+firmware/*
+!firmware/build
+uros_builder
